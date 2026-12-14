@@ -1,0 +1,17 @@
+# /etc/default/pg-backup (no secrets here; bucket keys live in /etc/pg-backup/remote.env)
+PG_CONTAINER=my-postgres-container
+PG_USER=postgres
+# Every database to back up, space separated.
+DATABASES="app"
+# age PUBLIC key only (age1...). Keep the private identity off the VM.
+AGE_RECIPIENT=age1replace_me
+RCLONE_REMOTE=r2:my-db-backups
+REMOTE_PREFIX=production
+TAG=prod
+KEEP_DAILY=7
+KEEP_WEEKLY=4
+WEEKLY_DOW=5
+# Absolute files/dirs to include (compose file, reverse proxy config, env files, secrets).
+CONFIG_PATHS="/opt/app/compose.yaml /opt/app/config"
+INCLUDE_GLOBALS=1
+WORK_DIR=/var/lib/pg-backup

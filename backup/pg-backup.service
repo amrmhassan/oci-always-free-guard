@@ -1,0 +1,15 @@
+[Unit]
+Description=Nightly encrypted PostgreSQL + config backup to an off-server bucket (read-only on the DB)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/pg-backup/remote.env
+ExecStart=/opt/pg-backup/pg-backup.sh
+Nice=10
+IOSchedulingClass=idle
+CPUQuota=50%
+TimeoutStartSec=30min
+PrivateTmp=true
+NoNewPrivileges=true

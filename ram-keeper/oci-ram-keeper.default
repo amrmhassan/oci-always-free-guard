@@ -1,0 +1,9 @@
+# /etc/default/oci-ram-keeper  (edit, then: sudo systemctl restart oci-ram-keeper)
+# keeper holds max(0, TARGET_PCT - others), never more than CAP_PCT (systemd MemoryMax=20%)
+TARGET_PCT=25
+FLOOR_PCT=25
+CAP_PCT=18
+MIN_AVAIL_PCT=35
+PSI_RELEASE=5
+# empty = run forever; set YYYY-MM-DD to stop after that date
+END_DATE=
